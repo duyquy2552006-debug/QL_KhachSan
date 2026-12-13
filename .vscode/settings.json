@@ -1,0 +1,22 @@
+{
+  "files.encoding": "utf8bom",
+  "files.eol": "\r\n",
+  "mssql.connections": [
+    {
+      "profileName": "master (SQLEXPRESS) - chỉ để chạy 00_TaoCSDL",
+      "server": "localhost\\SQLEXPRESS",
+      "database": "master",
+      "authenticationType": "Integrated",
+      "encrypt": "Mandatory",
+      "trustServerCertificate": true
+    },
+    {
+      "profileName": "QL_KHACHSAN (SQLEXPRESS)",
+      "server": "localhost\\SQLEXPRESS",
+      "database": "QL_KHACHSAN",
+      "authenticationType": "Integrated",
+      "encrypt": "Mandatory",
+      "trustServerCertificate": true
+    }
+  ]
+}

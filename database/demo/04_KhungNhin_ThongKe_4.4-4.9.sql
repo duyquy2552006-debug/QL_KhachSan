@@ -1,40 +1,14 @@
 ﻿-- ====================================================================
--- BƯỚC 4 - Khung nhìn hóa đơn và các câu 4.4 đến 4.9
--- 4.6 và 4.7 dùng khung nhìn V_HOADON nên phải chạy 4.4 trước.
--- Chạy cả file (Ctrl+Shift+E) hoặc bôi đen từng câu để demo riêng.
+-- DEMO 4.4 - 4.9 - Xem hóa đơn và các câu thống kê
+-- View V_HOADON được tạo ở migrations/V002__View_HoaDon.sql.
+-- LƯU Ý: câu 4.8 XÓA THẬT 2 món MA06, MA12. Muốn có lại: tạo lại CSDL (xem README).
+-- Nguồn: 04_Cau4_KhungNhin_ThongKe.sql dòng 10-13, 38-114.
 -- ====================================================================
-
-USE QL_KHACHSAN;
-GO
 
 -- --------------------------------------------------------------------
 -- 4.4 Khung nhìn lập hóa đơn check-out
 -- Kết quả trong báo cáo: 18 dòng
 -- --------------------------------------------------------------------
-DROP VIEW IF EXISTS V_HOADON;   -- thêm cho demo: chạy lại file không bị lỗi trùng tên
-GO
-CREATE VIEW V_HOADON AS
-SELECT hd.SOHD, hd.NGAYLAP, lt.MALT, kh.MAKH, kh.HOTEN, lt.MAPHONG,
-       DATEDIFF(DAY, lt.NGAYDEN, lt.NGAYDI)            AS SODEM,
-       p.DONGIA * DATEDIFF(DAY, lt.NGAYDEN, lt.NGAYDI) AS TIENPHONG,
-       ISNULL(an.TIENAN, 0)                             AS TIENAN,
-       ISNULL(dv.TIENDV, 0)                             AS TIENDV,
-       p.DONGIA * DATEDIFF(DAY, lt.NGAYDEN, lt.NGAYDI)
-         + ISNULL(an.TIENAN, 0) + ISNULL(dv.TIENDV, 0) AS TONGTIEN
-FROM HOADON hd
-JOIN LUUTRU lt    ON hd.MALT = lt.MALT
-JOIN KHACHHANG kh ON lt.MAKH = kh.MAKH
-JOIN PHONG p      ON lt.MAPHONG = p.MAPHONG
-LEFT JOIN (SELECT b.MALT, SUM(ct.SOLUONG * ma.DONGIA) AS TIENAN
-           FROM BILL b
-           JOIN CTBILL ct ON b.SOBILL = ct.SOBILL
-           JOIN MONAN ma  ON ct.MAMONAN = ma.MAMONAN
-           GROUP BY b.MALT) an ON an.MALT = lt.MALT
-LEFT JOIN (SELECT sd.MALT, SUM(sd.SOLUONG * d.DONGIA) AS TIENDV
-           FROM SUDUNGDV sd
-           JOIN DICHVU d ON sd.MADV = d.MADV
-           GROUP BY sd.MALT) dv ON dv.MALT = lt.MALT;
-GO
 SELECT SOHD, HOTEN, MAPHONG, SODEM, TIENPHONG, TIENAN, TIENDV, TONGTIEN
 FROM V_HOADON
 ORDER BY SOHD;

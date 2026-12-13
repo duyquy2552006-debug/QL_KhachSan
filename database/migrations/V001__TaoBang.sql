@@ -1,22 +1,8 @@
 ﻿-- ====================================================================
--- BƯỚC 1 - Tạo CSDL QL_KHACHSAN và 11 bảng (mục 4.1 báo cáo)
--- Chạy cả file: Ctrl+Shift+E
--- Chạy lại file này bất cứ lúc nào để làm mới từ đầu (sau đó chạy tiếp bước 2).
+-- V001 - Tạo 11 bảng kèm RB1-RB13 (PK, FK, CHECK, UNIQUE) - mục 4.1 báo cáo
+-- Nguồn: 01_TaoCSDL_TaoBang.sql dòng 21-166 (giữ nguyên văn).
+-- QUY TẮC: file migration đã chạy thì KHÔNG sửa. Muốn đổi cấu trúc -> thêm file V00x mới.
 -- ====================================================================
-
-USE master;   -- thêm cho demo: phải đứng ở master thì mới xóa/tạo lại CSDL được
-GO
-
-IF DB_ID(N'QL_KHACHSAN') IS NOT NULL
-BEGIN
-    ALTER DATABASE QL_KHACHSAN SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
-    DROP DATABASE QL_KHACHSAN;
-END;
-GO
-CREATE DATABASE QL_KHACHSAN COLLATE Vietnamese_CI_AS;
-GO
-USE QL_KHACHSAN;
-GO
 
 CREATE TABLE LOAIPHONG (
     MALOAI    VARCHAR(5)     NOT NULL,
@@ -164,7 +150,3 @@ CREATE TABLE SUDUNGDV (
 
 GO
 
--- Xem danh sách 11 bảng vừa tạo
-SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES
-WHERE TABLE_TYPE = 'BASE TABLE' ORDER BY TABLE_NAME;
-GO

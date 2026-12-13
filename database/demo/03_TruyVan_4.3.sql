@@ -1,11 +1,9 @@
 ﻿-- ====================================================================
--- BƯỚC 3 - 16 câu truy vấn cho các yêu cầu ở câu 3 (mục 4.3 báo cáo)
+-- DEMO 4.3 - 16 câu truy vấn cho các yêu cầu ở câu 3
 -- Demo từng câu: bôi đen câu cần chạy rồi bấm Ctrl+Shift+E.
 -- Dòng 'Kết quả trong báo cáo' dùng để đối chiếu nhanh khi trình bày.
+-- Nguồn: 03_TruyVan_Cau3.sql dòng 10-180.
 -- ====================================================================
-
-USE QL_KHACHSAN;
-GO
 
 -- --------------------------------------------------------------------
 -- Câu 3.1. Phòng trống có giá từ 300 đến 500 nghìn đồng

@@ -1,11 +1,14 @@
 ﻿-- ====================================================================
--- BƯỚC 6 - Kiểm tra trigger: các lệnh cố ý vi phạm RBTV (mục 4.10 báo cáo)
--- Mỗi lệnh đều PHẢI báo lỗi (chữ đỏ ở tab Messages) - đó là kết quả đúng: trigger đã chặn.
+-- DEMO 4.10 - Kiểm tra trigger: các lệnh cố ý vi phạm RBTV
+-- Mỗi lệnh INSERT đều PHẢI báo lỗi (chữ đỏ ở tab Messages) - đó là kết quả đúng: trigger đã chặn.
 -- Mỗi lệnh được tách bằng GO để chạy cả file vẫn thấy đủ 3 lỗi.
 -- (Trigger ROLLBACK sẽ hủy luôn phần còn lại của batch nếu không tách GO.)
+-- Nguồn: 05_RBTV_Trigger.sql dòng 181-184, 06_KiemTraTrigger.sql dòng 11-32.
 -- ====================================================================
 
-USE QL_KHACHSAN;
+-- Xem 4 trigger vừa tạo
+SELECT name AS TRIGGER_NAME, OBJECT_NAME(parent_id) AS TREN_BANG
+FROM sys.triggers ORDER BY name;
 GO
 
 -- Kiểm tra 1: NV05 thuộc bộ phận Nhà hàng nên không được nhận phòng

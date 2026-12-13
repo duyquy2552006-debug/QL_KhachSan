@@ -1,11 +1,8 @@
 ﻿-- ====================================================================
--- BƯỚC 5 - Cài đặt RBTV liên bộ, liên quan hệ bằng trigger (mục 4.10 báo cáo)
--- RB1 - RB13 đã nằm sẵn trong lệnh CREATE TABLE ở bước 1 (PRIMARY KEY, FOREIGN KEY, CHECK, UNIQUE).
--- File này tạo 4 trigger cho RB14 - RB18. Chạy cả file: Ctrl+Shift+E.
+-- V003 - Cài đặt RBTV liên bộ, liên quan hệ bằng trigger (RB14-RB18) - mục 4.10 báo cáo
+-- RB1 - RB13 đã nằm sẵn trong V001 (PRIMARY KEY, FOREIGN KEY, CHECK, UNIQUE).
+-- Nguồn: 05_RBTV_Trigger.sql dòng 10-179 (giữ nguyên văn).
 -- ====================================================================
-
-USE QL_KHACHSAN;
-GO
 
 -- Thêm cho demo: xóa trigger cũ (nếu có) để chạy lại file không bị lỗi
 DROP TRIGGER IF EXISTS trg_LUUTRU_KiemTra;
@@ -176,9 +173,4 @@ BEGIN
         RETURN;
     END;
 END;
-GO
-
--- Xem 4 trigger vừa tạo
-SELECT name AS TRIGGER_NAME, OBJECT_NAME(parent_id) AS TREN_BANG
-FROM sys.triggers ORDER BY name;
 GO

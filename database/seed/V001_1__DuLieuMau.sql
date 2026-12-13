@@ -1,10 +1,9 @@
 ﻿-- ====================================================================
--- BƯỚC 2 - Nhập dữ liệu mẫu cho 11 bảng (mục 4.2 báo cáo)
--- Chạy cả file: Ctrl+Shift+E. Câu SELECT cuối file in ra số dòng từng bảng.
+-- V001_1 - Dữ liệu mẫu 183 dòng cho 11 bảng - mục 4.2 báo cáo
+-- Nguồn: 02_NhapDuLieu.sql dòng 9-186 (giữ nguyên văn).
+-- Chỉ dùng cho máy cá nhân / demo, KHÔNG nạp lên CSDL thật.
+-- Số phiên bản 001_1 để file này chạy SAU khi tạo bảng và TRƯỚC view, trigger (giống thứ tự gốc).
 -- ====================================================================
-
-USE QL_KHACHSAN;
-GO
 
 INSERT INTO LOAIPHONG (MALOAI, TENLOAI) VALUES
     ('LP01', N'Phòng đơn'), ('LP02', N'Phòng đôi');
@@ -183,18 +182,4 @@ INSERT INTO SUDUNGDV (MALT, MADV, NGAYSD, SOLUONG) VALUES
     ('LT19', 'DV02', '2026-12-10', 3),
     ('LT21', 'DV03', '2026-12-09', 1);
 
-GO
-
--- Kiểm tra số dòng từng bảng (khớp Bảng 4.1 trong báo cáo, tổng 183 dòng)
-SELECT 'LOAIPHONG' AS BANG, COUNT(*) AS SODONG FROM LOAIPHONG
-UNION ALL SELECT 'PHONG', COUNT(*) FROM PHONG
-UNION ALL SELECT 'KHACHHANG', COUNT(*) FROM KHACHHANG
-UNION ALL SELECT 'NHANVIEN', COUNT(*) FROM NHANVIEN
-UNION ALL SELECT 'LUUTRU', COUNT(*) FROM LUUTRU
-UNION ALL SELECT 'HOADON', COUNT(*) FROM HOADON
-UNION ALL SELECT 'MONAN', COUNT(*) FROM MONAN
-UNION ALL SELECT 'BILL', COUNT(*) FROM BILL
-UNION ALL SELECT 'CTBILL', COUNT(*) FROM CTBILL
-UNION ALL SELECT 'DICHVU', COUNT(*) FROM DICHVU
-UNION ALL SELECT 'SUDUNGDV', COUNT(*) FROM SUDUNGDV;
 GO

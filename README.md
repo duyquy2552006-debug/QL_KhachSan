@@ -1,66 +1,87 @@
-# Demo CSDL Quản lý khách sạn (Đề tài số 7) trên VS Code
+# CSDL Quản lý khách sạn (Đề tài số 7)
 
-Toàn bộ code trong thư mục này lấy nguyên văn từ mục 4 của báo cáo. Code được tách thành 6 bước để chạy và trình bày lần lượt.
+Code SQL Server (T-SQL) lấy nguyên văn từ mục 4 của báo cáo. Code được tổ chức để dùng lâu dài: một bộ code gốc duy nhất, chạy được ở máy cá nhân, trong Docker, trên db<>fiddle và trên Azure SQL.
 
-| File | Nội dung | Mục báo cáo |
+## Cấu trúc thư mục
+
+```
+database/
+├─ 00_TaoCSDL.sql            Tạo (lại) CSDL QL_KHACHSAN, collation Vietnamese_CI_AS. Chỉ dùng ở máy cá nhân / Docker.
+├─ migrations/               CẤU TRÚC CSDL: bảng, view, trigger
+│   V001__TaoBang.sql
+│   V002__View_HoaDon.sql
+│   V003__Trigger_RBTV.sql
+├─ seed/                     DỮ LIỆU MẪU: chỉ dùng cho máy cá nhân và demo
+│   V001_1__DuLieuMau.sql
+└─ demo/                     CÁC CÂU TRUY VẤN ĐỂ TRÌNH BÀY (không thay đổi cấu trúc)
+    01_XemBang_4.1.sql
+    02_DemSoDong_4.2.sql
+    03_TruyVan_4.3.sql
+    04_KhungNhin_ThongKe_4.4-4.9.sql
+    05_KiemTraTrigger_4.10.sql
+```
+
+Các file trong `migrations/`, `seed/` và `demo/` **không có** lệnh `CREATE DATABASE` hay `USE`. Bạn chọn CSDL khi kết nối. Nhờ vậy cùng một bộ code chạy được cả trên Azure SQL và db<>fiddle, là những nơi không cho dùng hai lệnh này.
+
+## Đối chiếu với báo cáo
+
+| Mục báo cáo | File | Ghi chú |
 |---|---|---|
-| `01_TaoCSDL_TaoBang.sql` | Tạo CSDL `QL_KHACHSAN` và 11 bảng (kèm RB1–RB13: khóa chính, khóa ngoại, CHECK, UNIQUE) | 4.1 |
-| `02_NhapDuLieu.sql` | Nhập 183 dòng dữ liệu mẫu, cuối file có câu đếm số dòng từng bảng | 4.2 |
-| `03_TruyVan_Cau3.sql` | 16 câu truy vấn của câu 3, có ghi kết quả trong báo cáo để đối chiếu | 4.3 |
-| `04_Cau4_KhungNhin_ThongKe.sql` | View hóa đơn `V_HOADON`, top 3 món, doanh thu theo năm, khách thân thiết, xóa món, tình trạng phòng theo tầng | 4.4–4.9 |
-| `05_RBTV_Trigger.sql` | 4 trigger cài RB14–RB18 | 4.10 |
-| `06_KiemTraTrigger.sql` | 3 lệnh cố ý vi phạm để chứng minh trigger chặn được | 4.10 |
+| 4.1 Tạo CSDL, 11 bảng, RB1–RB13 | `00_TaoCSDL.sql` + `migrations/V001__TaoBang.sql` | Xem danh sách bảng: `demo/01_XemBang_4.1.sql` |
+| 4.2 Dữ liệu mẫu (183 dòng) | `seed/V001_1__DuLieuMau.sql` | Đếm số dòng: `demo/02_DemSoDong_4.2.sql` |
+| 4.3 16 câu truy vấn câu 3 | `demo/03_TruyVan_4.3.sql` | Mỗi câu có dòng *Kết quả trong báo cáo* |
+| 4.4 View `V_HOADON` | `migrations/V002__View_HoaDon.sql` | Xem kết quả: `demo/04_…` câu 4.4 |
+| 4.5–4.9 Thống kê, xóa món | `demo/04_KhungNhin_ThongKe_4.4-4.9.sql` | Câu 4.8 **xóa thật** 2 món |
+| 4.10 Trigger RB14–RB18 | `migrations/V003__Trigger_RBTV.sql` | Kiểm tra: `demo/05_KiemTraTrigger_4.10.sql` |
 
----
+Bản 6 file gốc (`01_…` → `06_…`) vẫn nằm trong Git ở tag **`ban-goc-bao-cao`**. Dòng *Nguồn: …* ở đầu mỗi file mới cho biết đoạn đó lấy từ dòng nào của file gốc. Xem lại bản gốc bằng lệnh `git checkout ban-goc-bao-cao`, quay lại bản mới bằng `git checkout main`.
 
-## 1. Cài đặt (chỉ làm một lần)
+## Thứ tự chạy
 
-1. **SQL Server**: máy phải có SQL Server đang chạy. Nếu chưa có, tải bản **Express** (miễn phí) ở trang *SQL Server Downloads* của Microsoft và cài kiểu *Basic*. Khi cài xong, bộ cài sẽ hiện tên server, thường là `localhost\SQLEXPRESS`.
-2. **VS Code**: vào *File → Open Folder…* và chọn thư mục này.
-3. **Extension**: góc phải dưới sẽ hiện gợi ý cài extension **SQL Server (mssql)** của Microsoft. Bấm *Install*. Nếu không thấy gợi ý thì mở tab Extensions (`Ctrl+Shift+X`) và tìm `mssql`.
+Tạo CSDL mới từ đầu (hoặc làm mới để demo lại):
 
-## 2. Kết nối tới SQL Server
+1. `database/00_TaoCSDL.sql`
+2. Các file có số phiên bản **theo thứ tự số**, gộp cả `migrations/` lẫn `seed/`:
+   1. `V001__TaoBang.sql`
+   2. `V001_1__DuLieuMau.sql` (nạp dữ liệu trước khi có view và trigger, giống thứ tự gốc)
+   3. `V002__View_HoaDon.sql`
+   4. `V003__Trigger_RBTV.sql`
+3. Các file trong `demo/` theo thứ tự `01` → `05`.
 
-1. Bấm biểu tượng **SQL Server** ở thanh bên trái, chọn **Add Connection**.
-2. Điền như sau:
-   - **Server name**: `localhost\SQLEXPRESS` nếu cài bản Express. Nếu cài bản Developer hoặc bản đầy đủ thì điền `localhost`.
-   - **Authentication type**: *Windows Authentication*
-   - **Trust server certificate**: bật (tick)
-   - **Database**: để trống
-3. Bấm *Connect*. Kết nối thành công thì kết nối đó hiện ở thanh bên.
+## Chạy bằng VS Code (máy đã cài SQL Server Express)
 
-## 3. Chạy demo
+1. Cài **SQL Server Express** (bản Basic) và extension **SQL Server (mssql)**. Khi mở thư mục này, VS Code sẽ gợi ý cài extension.
+2. Thư mục đã có sẵn 2 kết nối trong `.vscode/settings.json`, cùng trỏ tới `localhost\SQLEXPRESS` với Windows Authentication. Nếu server của bạn tên khác thì sửa trong file đó.
+   - **"master (SQLEXPRESS)"**: chỉ dùng để chạy `00_TaoCSDL.sql`, vì lúc đó CSDL `QL_KHACHSAN` có thể chưa tồn tại.
+   - **"QL_KHACHSAN (SQLEXPRESS)"**: dùng cho tất cả các file còn lại.
+3. Mở `00_TaoCSDL.sql`, bấm `Ctrl+Shift+E` và chọn kết nối **master**. Sau đó lần lượt chạy các file còn lại theo thứ tự ở mục trên với kết nối **QL_KHACHSAN**.
+4. Khi demo từng câu: **bôi đen câu** rồi bấm `Ctrl+Shift+E`. Kết quả hiện ở *Query Results*, còn lỗi và thông báo nằm ở tab *Messages*.
 
-Mở từng file theo thứ tự **01 → 06** rồi làm như sau:
+**Ghi chú khi demo:**
+- `demo/05_…`: cả 3 lệnh INSERT đều phải **báo lỗi đỏ**. Đó là kết quả đúng, vì trigger đã chặn dữ liệu sai.
+- `demo/04_…` câu 4.8 xóa thật 2 món. Muốn có lại dữ liệu ban đầu thì chạy lại từ bước 1.
 
-- Bấm `Ctrl+Shift+E` để **chạy cả file**. Nếu VS Code hỏi chọn kết nối thì chọn kết nối vừa tạo.
-- **Bôi đen một câu** rồi bấm `Ctrl+Shift+E` để **chỉ chạy câu đó**. Cách này hợp để demo từng câu hỏi trước giảng viên.
-- Kết quả hiện ở khung *Query Results*, còn thông báo và lỗi nằm ở tab *Messages*.
+## Quy tắc khi phát triển tiếp
 
-**Ghi chú:**
-- Ở file **06**, cả 3 lệnh đều phải **báo lỗi màu đỏ**. Đó là kết quả đúng, vì trigger đã chặn dữ liệu sai.
-- Ở file **04**, câu 4.8 **xóa thật** 2 món ăn chưa từng được gọi.
-- Muốn làm mới toàn bộ dữ liệu thì chạy lại **01** rồi **02**. Nếu cần trigger thì chạy thêm **05**.
+1. **Không sửa file migration đã chạy.** Muốn đổi cấu trúc thì thêm file mới với số tiếp theo, ví dụ `V004__ThemCotEmail_KhachHang.sql`.
+2. **Dữ liệu mẫu** để trong `seed/`, **câu demo hoặc báo cáo** để trong `demo/`. Không trộn lẫn với cấu trúc.
+3. **Không đưa mật khẩu hay chuỗi kết nối vào Git.** File `.env` và `*.local.json` đã nằm trong `.gitignore`.
+4. File SQL lưu dạng **UTF-8 có BOM**, xuống dòng kiểu Windows (CRLF), để tiếng Việt không bị lỗi font.
 
-## 4. Gợi ý trình tự trình bày (khoảng 10 phút)
+## Lộ trình
 
-1. **01**: tạo CSDL. Chỉ ra cột tiếng Việt dùng `NVARCHAR`, collation `Vietnamese_CI_AS`, và các ràng buộc được đặt tên `PK_`, `FK_`, `CK_`, `UQ_`.
-2. **02**: nhập dữ liệu. Chạy câu đếm ở cuối file để cho thấy 11 bảng có đủ 183 dòng.
-3. **03**: chọn 4–5 câu tiêu biểu để chạy riêng và đối chiếu với dòng *Kết quả trong báo cáo*:
-   - 3.4: khách đang ở
-   - 3.5: `TOP 1 WITH TIES`
-   - 3.9: phòng trống thực tế
-   - 3.11: `NOT EXISTS`
-   - 3.16: `LEFT JOIN` giữ phòng 0301
-4. **04**: chạy view `V_HOADON` (4.4), sau đó chạy 4.6 doanh thu theo năm. Câu 4.6 dùng lại view nên rất ngắn.
-5. **05 → 06**: tạo trigger, rồi chạy 3 lệnh vi phạm để giảng viên thấy thông báo lỗi tiếng Việt do trigger trả về.
+- [x] **Giai đoạn 1**: tái cấu trúc thư mục, quản lý bằng Git
+- [ ] **Giai đoạn 2**: Docker + Flyway (`docker compose up` là có CSDL đầy đủ)
+- [ ] **Giai đoạn 3**: kiểm thử tự động (so số dòng với báo cáo) + GitHub Actions
+- [ ] **Giai đoạn 4**: tự sinh bản db<>fiddle để gửi link demo
+- [ ] **Giai đoạn 5**: triển khai lên Azure SQL (khi cần)
 
-## 5. Lỗi thường gặp
+## Lỗi thường gặp
 
 | Lỗi | Cách xử lý |
 |---|---|
-| Không kết nối được / *server was not found* | Kiểm tra lại tên server. Mở `services.msc` và xem dịch vụ **SQL Server (SQLEXPRESS)** đã *Running* chưa, chưa thì bấm *Start*. |
-| Lỗi chứng chỉ (*certificate chain… not trusted*) | Sửa kết nối và bật **Trust server certificate**. |
-| *Invalid object name …* | Bạn chưa chạy bước trước, hoặc đang đứng ở CSDL `master`. Chạy lại theo thứ tự 01 → 02. |
-| *There is already an object named …* | Chạy lại **01** để tạo mới từ đầu. |
-| Chữ tiếng Việt bị lỗi font | Các file được lưu dạng UTF-8. Nhìn góc phải dưới VS Code, phải thấy chữ `UTF-8 with BOM`. |
+| Không kết nối được, *server was not found* | Kiểm tra tên server. Mở `services.msc` và xem dịch vụ **SQL Server (SQLEXPRESS)** đã *Running* chưa, chưa thì bấm *Start*. |
+| Lỗi chứng chỉ (*certificate chain… not trusted*) | Bật **Trust server certificate** trong kết nối. |
+| *Invalid object name …* | Đang kết nối nhầm CSDL (thường là `master`), hoặc chưa chạy đủ các bước trước. Kiểm tra CSDL đang chọn ở thanh trạng thái dưới cùng VS Code. |
+| *There is already an object named …* | Chạy lại từ `00_TaoCSDL.sql`. |
+| Chữ tiếng Việt bị lỗi font | Góc phải dưới VS Code phải hiện `UTF-8 with BOM`. |
