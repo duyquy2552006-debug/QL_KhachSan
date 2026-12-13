@@ -1,0 +1,7 @@
+# Kết quả chạy, log
+KetQua/
+*.log
+
+# Bí mật, chuỗi kết nối
+.env
+*.local.json
