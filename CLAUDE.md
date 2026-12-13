@@ -2,6 +2,12 @@
 
 Quy trình chung (tiếng Việt, kế hoạch trước khi code, khi nào hỏi…) nằm ở `~/.claude/CLAUDE.md`. File này chỉ ghi phần riêng của dự án.
 
+## Quy trình mỗi giai đoạn (GĐ)
+1. Phiên mới: đọc `KE_HOACH.md` (tiến độ + việc tiếp theo). Đã đọc trong phiên thì không đọc lại.
+2. Vào plan mode, viết kế hoạch (lưu ở `docs/plans/`), soát 2–3 lượt, trình tôi duyệt. Khi duyệt có thể chọn "clear context" để làm trong ngữ cảnh sạch.
+3. Làm → kiểm chứng (chạy thật, không chỉ đọc code) → commit + push.
+4. Cập nhật `KE_HOACH.md` (xong gì, tiếp theo gì, ghi chú mới) → báo tôi thử → nhắc tôi `/clear` trước GĐ sau.
+
 ## Dự án
 - SQL Server (T-SQL). Code lấy NGUYÊN VĂN từ mục 4 báo cáo: không tự ý đổi câu SQL; muốn đổi thì hỏi tôi.
 - Cấu trúc, thứ tự chạy, bảng đối chiếu mục báo cáo: README.md. Bản 6 file gốc: tag `ban-goc-bao-cao`.
@@ -17,10 +23,4 @@ Quy trình chung (tiếng Việt, kế hoạch trước khi code, khi nào hỏi
 - `seed/V001_1__DuLieuMau.sql` (185 dòng INSERT): không đọc cả file. Tìm (Grep) đúng bảng/mã cần xem.
 
 ## Lộ trình
-1. ✅ Tái cấu trúc + Git + GitHub
-2. Docker + Flyway (`docker compose up` là có CSDL) – cần cài Docker Desktop, hỏi tôi trước
-3. Kiểm thử tự động: so số dòng từng câu với dòng "Kết quả trong báo cáo" + GitHub Actions
-4. Script tự sinh bản db<>fiddle để gửi link demo
-5. Azure SQL (khi cần)
-
-Máy hiện CHƯA có SQL Server/Docker → code mới chưa chạy thật lần nào; giai đoạn 2 là lần kiểm chứng đầu tiên.
+Tiến độ và việc tiếp theo: `KE_HOACH.md` (không chép lại ở đây).
