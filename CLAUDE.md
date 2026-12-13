@@ -5,8 +5,8 @@ Quy trình chung (tiếng Việt, kế hoạch trước khi code, khi nào hỏi
 ## Quy trình mỗi giai đoạn (GĐ)
 1. Phiên mới: đọc `KE_HOACH.md` (tiến độ + việc tiếp theo). Đã đọc trong phiên thì không đọc lại.
 2. Vào plan mode, viết kế hoạch (lưu ở `docs/plans/`), soát 2–3 lượt, trình tôi duyệt. Khi duyệt có thể chọn "clear context" để làm trong ngữ cảnh sạch.
-3. Làm → kiểm chứng (chạy thật, không chỉ đọc code) → commit + push.
-4. Cập nhật `KE_HOACH.md` (xong gì, tiếp theo gì, ghi chú mới) → báo tôi thử → nhắc tôi `/clear` trước GĐ sau.
+3. Làm → kiểm chứng (chạy thật, không chỉ đọc code).
+4. Kết thúc GĐ: chạy skill `/xong-gd` (kiểm tra, commit, push, chờ GitHub Actions, cập nhật `KE_HOACH.md`, báo tôi thử, nhắc `/clear`).
 
 ## Dự án
 - SQL Server (T-SQL). Code lấy NGUYÊN VĂN từ mục 4 báo cáo: không tự ý đổi câu SQL; muốn đổi thì hỏi tôi.

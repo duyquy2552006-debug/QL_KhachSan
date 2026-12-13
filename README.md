@@ -78,6 +78,19 @@ Script khởi tạo tự tìm file mới trong `migrations/` và `seed/`, nên k
 - `demo/05_…`: cả 3 lệnh INSERT đều phải **báo lỗi đỏ**. Đó là kết quả đúng, vì trigger đã chặn dữ liệu sai.
 - `demo/04_…` câu 4.8 xóa thật 2 món. Muốn có lại dữ liệu ban đầu thì chạy lại từ bước 1.
 
+## Kiểm tra tự động trên GitHub
+
+Mỗi lần push lên `main` có đổi `database/`, `docker/`, `scripts/` hoặc `docker-compose.yml`, GitHub tự bật SQL Server, tạo CSDL rồi chạy `scripts/kiem_tra_demo.py` (file `.github/workflows/kiem_tra.yml`). Xem kết quả ở tab **Actions** của repo: ✓ xanh là đạt, ✗ đỏ là có câu ra sai số dòng. Muốn chạy lại bằng tay: tab Actions → *Kiem tra CSDL* → *Run workflow*.
+
+## Gửi sang máy khác (không cần GitHub)
+
+1. Trên máy này, đóng gói code của lần commit mới nhất (không kèm `.env`):
+   `git -C C:\Users\duyqu\Downloads\Demo_QL_KhachSan\Demo_QL_KhachSan archive --format=zip --prefix=QL_KhachSan/ -o C:\Users\duyqu\Downloads\QL_KhachSan.zip HEAD`
+2. Máy kia cài Docker Desktop (xem mục "Chạy bằng Docker") rồi giải nén vào `C:\`.
+3. Mở CMD, chạy `cd /d C:\QL_KhachSan`, `copy .env.example .env`, rồi `docker compose up -d`.
+
+Dùng file zip này, không chép thẳng thư mục: chép thẳng có thể đổi kiểu xuống dòng của file `.sh`, làm bước tạo CSDL bị lỗi.
+
 ## Quy tắc khi phát triển tiếp
 
 1. **Không sửa file migration đã chạy.** Muốn đổi cấu trúc thì thêm file mới với số tiếp theo, ví dụ `V004__ThemCotEmail_KhachHang.sql`.
@@ -89,7 +102,7 @@ Script khởi tạo tự tìm file mới trong `migrations/` và `seed/`, nên k
 
 - [x] **Giai đoạn 1**: tái cấu trúc thư mục, quản lý bằng Git
 - [x] **Giai đoạn 2**: Docker (`docker compose up` là có CSDL đầy đủ). Dùng sqlcmd thay Flyway, vì bảng `flyway_schema_history` làm demo 4.1 ra 12 bảng. Flyway để lại cho giai đoạn 5.
-- [ ] **Giai đoạn 3**: kiểm thử tự động (so số dòng với báo cáo) + GitHub Actions
+- [x] **Giai đoạn 3**: kiểm thử tự động (so số dòng với báo cáo) + GitHub Actions
 - [ ] **Giai đoạn 4**: tự sinh bản db<>fiddle để gửi link demo
 - [ ] **Giai đoạn 5**: triển khai lên Azure SQL (khi cần)
 

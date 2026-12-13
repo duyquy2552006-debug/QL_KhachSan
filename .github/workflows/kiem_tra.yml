@@ -1,0 +1,39 @@
+# Tự kiểm tra CSDL mỗi lần đổi code SQL: bật SQL Server trong Docker, tạo CSDL, chạy demo, so số dòng với báo cáo.
+# Logic kiểm tra nằm ở scripts/kiem_tra_demo.py (dùng chung với máy cá nhân).
+name: Kiem tra CSDL
+
+on:
+  push:
+    branches: [main]
+    paths: &duong_dan
+      - "database/**"
+      - "docker/**"
+      - "scripts/**"
+      - "docker-compose.yml"
+      - ".github/workflows/kiem_tra.yml"
+  pull_request:
+    paths: *duong_dan
+  workflow_dispatch:
+
+jobs:
+  kiem-tra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tao .env (mat khau ngau nhien, CSDL dung xong bo)
+        run: echo "MSSQL_SA_PASSWORD=Ci@$(openssl rand -hex 12)Aa1" > .env
+
+      - name: Bat SQL Server va tao CSDL
+        run: |
+          docker compose up -d
+          docker compose wait khoitao
+          docker compose logs --no-log-prefix khoitao | grep -q "KHOI TAO XONG"
+
+      - name: Chay demo, so voi bao cao
+        run: python3 scripts/kiem_tra_demo.py
+
+      - name: In log khi loi
+        if: failure()
+        run: docker compose logs
