@@ -19,6 +19,9 @@ database/
     03_TruyVan_4.3.sql
     04_KhungNhin_ThongKe_4.4-4.9.sql
     05_KiemTraTrigger_4.10.sql
+docker/                      khoi_tao.sh (tạo lại CSDL), sql.sh (cách gọi sqlcmd chung)
+scripts/kiem_tra_demo.py     Chạy các file demo trong Docker, so số dòng với báo cáo
+docker-compose.yml, .env.example
 ```
 
 Các file trong `migrations/`, `seed/` và `demo/` **không có** lệnh `CREATE DATABASE` hay `USE`. Bạn chọn CSDL khi kết nối. Nhờ vậy cùng một bộ code chạy được cả trên Azure SQL và db<>fiddle, là những nơi không cho dùng hai lệnh này.
@@ -48,6 +51,20 @@ Tạo CSDL mới từ đầu (hoặc làm mới để demo lại):
    4. `V003__Trigger_RBTV.sql`
 3. Các file trong `demo/` theo thứ tự `01` → `05`.
 
+## Chạy bằng Docker (không cần cài SQL Server)
+
+Cần **Docker Desktop** đang chạy. Lệnh chạy trong thư mục gốc của repo (thư mục chứa `docker-compose.yml`).
+
+1. Lần đầu: chép `.env.example` thành `.env` rồi đổi mật khẩu (`copy .env.example .env`).
+2. `docker compose up -d`: bật SQL Server 2022 (cổng 1433), sau đó dịch vụ `khoitao` tự chạy `00_TaoCSDL.sql` + các file `V…` theo thứ tự phiên bản.
+3. Xem kết quả khởi tạo: `docker compose logs khoitao`, cuối log phải có `KHOI TAO XONG`.
+4. Kiểm tra tự động các file demo (so số dòng với báo cáo, đếm 3 lỗi trigger): `python scripts/kiem_tra_demo.py`.
+5. Kết nối từ VS Code: chọn **"QL_KHACHSAN (Docker)"** (user `sa`, mật khẩu trong `.env`).
+6. Muốn có lại dữ liệu ban đầu (ví dụ sau câu 4.8 xóa món ăn): `docker compose run --rm khoitao`.
+7. Tắt: `docker compose down`. Dữ liệu không được giữ lại; lần `up` sau CSDL được tạo lại từ đầu.
+
+Script khởi tạo tự tìm file mới trong `migrations/` và `seed/`, nên không phải sửa gì khi thêm file. Mọi lệnh sqlcmd đều đi qua `docker/sql.sh`.
+
 ## Chạy bằng VS Code (máy đã cài SQL Server Express)
 
 1. Cài **SQL Server Express** (bản Basic) và extension **SQL Server (mssql)**. Khi mở thư mục này, VS Code sẽ gợi ý cài extension.
@@ -71,7 +88,7 @@ Tạo CSDL mới từ đầu (hoặc làm mới để demo lại):
 ## Lộ trình
 
 - [x] **Giai đoạn 1**: tái cấu trúc thư mục, quản lý bằng Git
-- [ ] **Giai đoạn 2**: Docker + Flyway (`docker compose up` là có CSDL đầy đủ)
+- [x] **Giai đoạn 2**: Docker (`docker compose up` là có CSDL đầy đủ). Dùng sqlcmd thay Flyway, vì bảng `flyway_schema_history` làm demo 4.1 ra 12 bảng. Flyway để lại cho giai đoạn 5.
 - [ ] **Giai đoạn 3**: kiểm thử tự động (so số dòng với báo cáo) + GitHub Actions
 - [ ] **Giai đoạn 4**: tự sinh bản db<>fiddle để gửi link demo
 - [ ] **Giai đoạn 5**: triển khai lên Azure SQL (khi cần)
@@ -84,4 +101,6 @@ Tạo CSDL mới từ đầu (hoặc làm mới để demo lại):
 | Lỗi chứng chỉ (*certificate chain… not trusted*) | Bật **Trust server certificate** trong kết nối. |
 | *Invalid object name …* | Đang kết nối nhầm CSDL (thường là `master`), hoặc chưa chạy đủ các bước trước. Kiểm tra CSDL đang chọn ở thanh trạng thái dưới cùng VS Code. |
 | *There is already an object named …* | Chạy lại từ `00_TaoCSDL.sql`. |
+| Docker: `khoitao` báo *Login failed for user 'sa'* | Mật khẩu trong `.env` chưa đủ mạnh, nên SQL Server không khởi động được. Đổi mật khẩu rồi chạy `docker compose down` và `docker compose up -d`. |
+| Docker: *port is already allocated* (cổng 1433) | Có một SQL Server khác đang dùng cổng 1433. Tắt nó, hoặc đổi `"1433:1433"` thành `"1434:1433"` trong `docker-compose.yml`. |
 | Chữ tiếng Việt bị lỗi font | Góc phải dưới VS Code phải hiện `UTF-8 with BOM`. |

@@ -3,6 +3,7 @@
 -- Nguồn: 02_NhapDuLieu.sql dòng 189-200.
 -- ====================================================================
 
+-- Kết quả trong báo cáo: 11 dòng
 SELECT 'LOAIPHONG' AS BANG, COUNT(*) AS SODONG FROM LOAIPHONG
 UNION ALL SELECT 'PHONG', COUNT(*) FROM PHONG
 UNION ALL SELECT 'KHACHHANG', COUNT(*) FROM KHACHHANG

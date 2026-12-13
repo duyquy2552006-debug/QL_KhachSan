@@ -17,6 +17,16 @@
       "authenticationType": "Integrated",
       "encrypt": "Mandatory",
       "trustServerCertificate": true
+    },
+    {
+      "profileName": "QL_KHACHSAN (Docker)",
+      "server": "localhost,1433",
+      "database": "QL_KHACHSAN",
+      "authenticationType": "SqlLogin",
+      "user": "sa",
+      "savePassword": false,
+      "encrypt": "Mandatory",
+      "trustServerCertificate": true
     }
   ]
 }
