@@ -6,7 +6,8 @@ Phiên mới: đọc file này trước. Việc xong VÀ đã được tôi xác
 - ✅ GĐ1 xong (13/12/2026): tách `migrations/ seed/ demo/`, Git, GitHub riêng tư `duyquy2552006-debug/QL_KhachSan`, CLAUDE.md.
 - ✅ GĐ2 xong (13/12/2026): Docker + `scripts/kiem_tra_demo.py` (sqlcmd thay Flyway).
 - ✅ GĐ3 xong (13/12/2026), CHỜ BẠN XÁC NHẬN: GitHub Actions `.github/workflows/kiem_tra.yml` tự kiểm tra mỗi lần push; skill `/xong-gd` cho bước kết thúc GĐ.
-  Bạn thử: mở tab Actions trên GitHub thấy ✓; gõ `/xong-gd` trong Claude Code thấy gợi ý.
+  ⛔ Actions CHƯA CHẠY ĐƯỢC: GitHub báo "recent account payments have failed or your spending limit needs to be increased" (job không khởi động, lỗi tài khoản, không phải lỗi code). Chờ bạn xử lý Billing → bấm Run workflow lại.
+  Ở máy: `kiem_tra_demo.py` vẫn 6 ĐẠT. Bạn thử: gõ `/xong-gd` trong Claude Code thấy gợi ý.
 
 ## Tiếp theo: demo link db<>fiddle (CHỜ DUYỆT, kể cả việc gửi code + dữ liệu mẫu lên dbfiddle.uk)
 Kế hoạch đã trình 13/12:
